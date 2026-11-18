@@ -62,8 +62,9 @@ routes.post('/rh/login', async (req, res) => {
   }
 });
 
-// A PARTIR DAQUI, TODAS AS ROTAS EXIGEM TOKEN DE AUTENTICAÇÃO (Bearer Token)
-routes.use(authMiddleware);
+// A PARTIR DAQUI, TODAS AS ROTAS EXIGEM TOKEN DE AUTENTICAÇÃO (Bearer Token) 
+// CORRIGIDO, RESTRINGE O TOKEN DE AUTENTICAÇÃO APENAS PARA AS ROTAS QUE COMEÇASM COM /rh
+routes.use('/rh', authMiddleware);
 
 // ==========================================
 // 2. GET /rh/relatos - Listar todos os relatos

@@ -99,7 +99,7 @@ routes.post('/manifestacoes/acompanhar', async (req, res) => {
 });
 
 // 3. GET /manifestacoes/:protocolo - Consulta Básica de Status Apenas com o Protocolo
-routes.get('/manifestacoes/:protocolo', async (req, res) => {
+routes.get('/manifestacoes/status/:protocolo', async (req, res) => {
   try {
     const { protocolo } = req.params;
 

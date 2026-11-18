@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 // Registro das rotas
-app.use('/api/v1', relatoRoutes);
-app.use('/api/v1', rhRoutes);
+app.use('/api/v1', relatoRoutes); //Públicas primeiro
+app.use('/api/v1', rhRoutes);     //Administrativas depois
 
 module.exports = app;

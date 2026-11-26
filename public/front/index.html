@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Lobios </title>
+    <link rel="icon" type="image/png" href="css/images/icon.jpg.jpeg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Apresentação principal */
+        .logoBlack img {
+            /* Rotaciona a cor do roxo para o azul corporativo e ajusta o brilho */
+            filter: hue-rotate(-70deg) brightness(0.9) saturate(1.2);
+        }
+        .apresentacaoIndex {
+            padding: 80px 8%;
+
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 70px;
+
+            background-image: url("css/images/background.jpg.jpeg");
+            background-size: cover;
+        }
+
+        .conteudoApresentacao {
+            max-width: 680px;
+        }
+
+
+        .conteudoApresentacao h1 {
+            max-width: 650px;
+            margin-bottom: 22px;
+
+            color: #0056b3; /* Azul Principal */
+            font-size: 52px;
+            line-height: 1.1;
+        }
+
+        .conteudoApresentacao p {
+            max-width: 610px;
+            margin-bottom: 32px;
+
+            color: white;
+            font-size: 18px;
+            line-height: 1.9;
+        }
+
+        .btnPrincipal {
+            padding: 14px 24px;
+
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+
+            color: white;
+            background-color: rgba(0, 86, 179, 0.9); /* Azul transparente */
+            border-radius: 8px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            transition: transform 0.4s;
+        }
+
+        /* Cria a metade superior */
+        .btnPrincipal::before {
+            content: "";
+
+            width: 100%;
+            height: 50%;
+
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+
+            background-color: #0056b3; /* Azul Sólido */
+            transition: transform 0.4s;
+        }
+
+        /* Cria a metade inferior */
+        .btnPrincipal::after {
+            content: "";
+
+            width: 100%;
+            height: 50%;
+
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 0;
+
+            background-color: #0056b3; /* Azul Sólido */
+            transition: transform 0.4s;
+        }
+
+        /* Mantém o texto na frente */
+        .btnPrincipal span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animação quando o mouse entra */
+        .btnPrincipal:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Metade superior vai para a direita */
+        .btnPrincipal:hover::before {
+            transform: translateX(100%);
+        }
+
+        /* Metade inferior vai para a esquerda */
+        .btnPrincipal:hover::after {
+            transform: translateX(-100%);
+        }
+
+        /* Painel de segurança */
+        .painelSeguranca {
+            padding: 34px;
+            opacity: 0.85;
+            color: #33283c;
+            background-color: white;
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(29, 12, 39, 0.25);
+        }
+
+        .iconeSeguranca {
+            width: 55px;
+            height: 55px;
+            margin-bottom: 20px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            background-color: #0056b3; /* Azul Principal */
+            border-radius: 50%;
+
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .painelSeguranca h2 {
+            margin-bottom: 12px;
+            color: black;
+            font-size: 24px;
+        }
+
+        .painelSeguranca p {
+            margin-bottom: 20px;
+            color: black;
+            line-height: 1.5;
+        }
+
+        .painelseguranca ul {
+            list-style: none;
+        }
+
+        .painelseguranca li {
+            margin-top: 12px;
+            color: black;
+        }
+
+        .painelseguranca li::before {
+            content: "✓";
+            margin-right: 9px;
+            color: #0056b3; /* Azul Principal */
+            font-weight: bold;
+        }
+
+        /* Área de manifestações */
+        .manifestacao {
+            padding: 80px 8%;
+        }
+
+        .tituloSecao {
+            margin-bottom: 38px;
+            text-align: center;
+        }
+
+        .tituloSecao span,
+        .sobre span {
+            color: black;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tituloSecao h2 {
+            margin: 10px 0;
+            color: #004085; /* Azul Escuro */
+            font-size: 36px;
+        }
+
+        .tituloSecao p {
+            color: black;
+        }
+
+        .opcoes {
+            max-width: 1100px;
+            margin:auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 5fr);
+            gap: 30px;
+        }
+
+        .cartaoOpcao {
+            min-height: 230px;
+            padding: 25px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 13px;
+
+            color: #33283c;
+            background-color: white;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(61, 31, 79, 0.08);
+
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cartaoOpcao:hover {
+            border-color: #004085; /* Azul Escuro */
+            transform: translateY(-5px);
+        }
+
+        .cartaoOpcao.selecionado {
+            background-color: #e6f2ff; /* Azul bem claro */
+            border-color: #007BFF; /* Azul Médio */
+        }
+
+        .iconeOpcao {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            background-color: #007BFF; /* Azul Médio */
+            border-radius: 10px;
+
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .cartaoOpcao strong {
+            color: #004085; /* Azul Escuro */
+            font-size: 19px;
+        }
+
+        .cartaoOpcao small {
+            color: black;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Sobre o canal */
+        .sobre {
+            padding: 60px 10%;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+
+            background-color: white;
+        }
+
+        .sobre h2 {
+            margin-top: 10px;
+            color: #004085; /* Azul Escuro */
+            font-size: 32px;
+        }
+
+        .sobre p {
+            color: black;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="headerLogo">
+            <a class="logoBlack" href="index.html"><img src="css/images/logo.png" alt=""></a>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html"> Início </a>
+            <a href="index.html#manifestacao"> Manifestações </a>
+            <a href="index.html#sobre">Sobre</a>
+            <a href="login.html" id="login">Entre como administrador</a>
+        </nav>
+    </header>
+    <main>
+
+        <section class="apresentacaoIndex">
+            <div class="conteudoApresentacao">
+
+
+                <h1>
+                    Sua voz ajuda a construir uma empresa melhor.
+                </h1>
+
+                <p>
+                    Este espaço foi criado para que funcionários da Lobios
+                    possam registrar reclamações, elogios, críticas ou
+                    denúncias de maneira simples e segura.
+                </p>
+
+                <a href="#manifestacao" class="btnPrincipal">
+                    <span> Registrar manifestação </span>
+                </a>
+            </div>
+
+            <div class="painelSeguranca">
+                <div class="iconeSeguranca">✓</div>
+
+                <h2>Canal seguro e confidencial</h2>
+
+                <p>
+                    Sua manifestação será encaminhada para análise da equipe
+                    responsável.
+                </p>
+
+                <ul>
+                    <li>Atendimento confidencial</li>
+                    <li>Registro rápido e organizado</li>
+                    <li>Acompanhamento por protocolo</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="manifestacao" id="manifestacao">
+            <div class="tituloSecao">
+                <span> <strong>Escolha uma opção</strong></span>
+
+                <h2>Como podemos ajudar?</h2>
+
+                <p>
+                    <strong> Selecione o tipo de manifestação que deseja registrar. </strong>
+                </p>
+            </div>
+
+            <div class="opcoes">
+                <a class="reclamacao" href="reclamacao.html">
+                    <button type="button" class="cartaoOpcao" data-tipo="Reclamação">
+                        <span class="iconeOpcao">!</span>
+                        <strong>Reclamação</strong>
+                        <small>
+                            Informe um problema ou situação que precisa ser resolvida.
+                        </small>
+                    </button>
+                </a>
+
+
+                <a class="critica" href="critica.html">
+                    <button type="button" class="cartaoOpcao" data-tipo="Crítica">
+                        <span class="iconeOpcao">✎</span>
+                        <strong>Crítica</strong>
+                        <small>
+                            Compartilhe sua opinião e ajude a melhorar nossos processos.
+                        </small>
+                    </button>
+                </a>
+
+                <a class="denuncia" href="denuncia.html">
+                    <button type="button" class="cartaoOpcao" data-tipo="Denúncia">
+                        <span class="iconeOpcao">⚠</span>
+                        <strong>Denúncia</strong>
+                        <small>
+                            Relate uma conduta inadequada ou situação irregular.
+                        </small>
+                    </button>
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Seção de Acompanhamento de Protocolo (POST /api/v1/manifestacoes/acompanhar) -->
+        <section class="acompanhamentoProtocolo" id="acompanhar" style="padding: 70px 8%; background-color: #f8f9fa; border-top: 1px solid #e9ecef;">
+            <div class="tituloSecao">
+                <span><strong>Consulta de andamento</strong></span>
+                <h2>Acompanhe sua manifestação</h2>
+                <p>Informe o número do protocolo e a senha criada no envio para ver o status e respostas do RH.</p>
+            </div>
+
+            <div style="max-width: 650px; margin: 0 auto; background: white; padding: 32px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0, 64, 133, 0.08);">
+                <form id="formAcompanhar" style="display: flex; flex-direction: column; gap: 18px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="grupoCampo">
+                            <label for="inputProtocoloConsulta">Número do Protocolo</label>
+                            <input type="text" id="inputProtocoloConsulta" placeholder="Ex.: LOB-2026-XXXX" required style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="grupoCampo">
+                            <label for="inputSenhaConsulta">Senha de Acompanhamento</label>
+                            <input type="password" id="inputSenhaConsulta" placeholder="Sua senha" required>
+                        </div>
+                    </div>
+
+                    <div id="erroConsulta" style="display: none; padding: 12px; color: #9d2834; background-color: #fff0f1; border-left: 4px solid #c83b49; border-radius: 6px; font-size: 14px;"></div>
+
+                    <button type="submit" class="btnPrincipal" style="border: none; cursor: pointer; width: 100%; text-align: center;">
+                        <span>Consultar Protocolo</span>
+                    </button>
+                </form>
+
+                <!-- Resultado da consulta -->
+                <div id="resultadoConsulta" style="display: none; margin-top: 28px; padding-top: 24px; border-top: 1px solid #e9ecef;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <small style="color: #6c757d; font-weight: bold; text-transform: uppercase;">Protocolo</small>
+                            <h3 id="resProtocolo" style="color: #004085; font-size: 20px;"></h3>
+                        </div>
+                        <span id="resStatus" style="padding: 6px 14px; background-color: #e6f2ff; color: #004085; font-weight: bold; border-radius: 20px; font-size: 14px;"></span>
+                    </div>
+
+                    <p style="font-size: 13px; color: #6c757d; margin-bottom: 16px;">
+                        <strong>Categoria:</strong> <span id="resCategoria"></span> &bull;
+                        <strong>Enviado em:</strong> <span id="resData"></span>
+                    </p>
+
+                    <div style="margin-bottom: 18px;">
+                        <small style="display: block; color: #6c757d; font-weight: bold; text-transform: uppercase; margin-bottom: 6px;">Seu Relato</small>
+                        <p id="resDescricao" style="padding: 14px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; color: #343a40; font-size: 14px; white-space: pre-wrap; line-height: 1.5;"></p>
+                    </div>
+
+                    <div>
+                        <small style="display: block; color: #6c757d; font-weight: bold; text-transform: uppercase; margin-bottom: 8px;">Mensagens e Respostas do RH</small>
+                        <div id="resMensagens" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;"></div>
+
+                        <!-- Réplica do colaborador -->
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <input type="text" id="inputReplicaColaborador" placeholder="Adicionar nova informação ou responder ao RH..." style="flex: 1;">
+                            <button type="button" id="btnEnviarReplica" style="padding: 10px 18px; background-color: #0056b3; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                                Enviar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sobre" id="sobre">
+            <div>
+                <span>Nosso compromisso</span>
+
+                <h2>Toda manifestação é importante</h2>
+            </div>
+
+            <p>
+                A Lobios valoriza o diálogo, o respeito e a
+                transparência. As informações enviadas serão utilizadas para
+                identificar melhorias e proporcionar um ambiente profissional
+                mais seguro e acolhedor.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="rodapeLogo">
+            <span class="logoSimbolo">+</span>
+
+            <span class="logoTexto">
+                <strong>Lobios</strong>
+            </span>
+        </div>
+
+        <p>Canal interno de manifestações</p>
+
+        <span>© 2026 Lobios</span>
+    </footer>
+
+    <script src="javaScript/script.js"></script>
+
+</body>
+
+</html>

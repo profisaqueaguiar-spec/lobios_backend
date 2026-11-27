@@ -489,25 +489,6 @@ footer {
         font-size: 18px;
     }
 
-    .menu {
-        position: absolute;
-        top: 78px;
-        left: 0;
-
-        width: 100%;
-        padding: 20px;
-
-        display: none;
-        flex-direction: column;
-
-        background-color: white;
-        box-shadow: 0 8px 15px rgba(0, 64, 133, 0.1);
-    }
-
-    .menu.aberto {
-        display: flex;
-    }
-
     .btnMobile {
         display: block;
     }

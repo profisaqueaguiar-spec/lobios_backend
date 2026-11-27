@@ -8,13 +8,17 @@
     <title> Lobios </title>
     <link rel="icon" type="image/png" href="css/images/icon.jpg.jpeg">
     <link rel="stylesheet" href="css/style.css">
+    <!-- Inserindo Bootstrap para solucionar problemas de responsividade no menu nav-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 
     <style>
         /* Apresentação principal */
         .logoBlack img {
             /* Rotaciona a cor do roxo para o azul corporativo e ajusta o brilho */
-            filter: hue-rotate(-70deg) brightness(0.9) saturate(1.2);
+            filter: hue-rotate(-70deg) brightness(0.9) saturate(1.2)
         }
+
         .apresentacaoIndex {
             padding: 80px 8%;
 
@@ -36,7 +40,8 @@
             max-width: 650px;
             margin-bottom: 22px;
 
-            color: #0056b3; /* Azul Principal */
+            color: #0056b3;
+            /* Azul Principal */
             font-size: 52px;
             line-height: 1.1;
         }
@@ -49,6 +54,9 @@
             font-size: 18px;
             line-height: 1.9;
         }
+        .conteudoApresentacao a{
+            text-decoration: none;
+        }
 
         .btnPrincipal {
             padding: 14px 24px;
@@ -58,7 +66,8 @@
             overflow: hidden;
 
             color: white;
-            background-color: rgba(0, 86, 179, 0.9); /* Azul transparente */
+            background-color: rgba(0, 86, 179, 0.9);
+            /* Azul transparente */
             border-radius: 8px;
 
             font-size: 16px;
@@ -79,7 +88,8 @@
             left: 0;
             z-index: 0;
 
-            background-color: #0056b3; /* Azul Sólido */
+            background-color: #0056b3;
+            /* Azul Sólido */
             transition: transform 0.4s;
         }
 
@@ -95,7 +105,8 @@
             left: 0;
             z-index: 0;
 
-            background-color: #0056b3; /* Azul Sólido */
+            background-color: #0056b3;
+            /* Azul Sólido */
             transition: transform 0.4s;
         }
 
@@ -140,7 +151,8 @@
             align-items: center;
 
             color: white;
-            background-color: #0056b3; /* Azul Principal */
+            background-color: #0056b3;
+            /* Azul Principal */
             border-radius: 50%;
 
             font-size: 27px;
@@ -171,7 +183,8 @@
         .painelseguranca li::before {
             content: "✓";
             margin-right: 9px;
-            color: #0056b3; /* Azul Principal */
+            color: #0056b3;
+            /* Azul Principal */
             font-weight: bold;
         }
 
@@ -196,7 +209,8 @@
 
         .tituloSecao h2 {
             margin: 10px 0;
-            color: #004085; /* Azul Escuro */
+            color: #004085;
+            /* Azul Escuro */
             font-size: 36px;
         }
 
@@ -206,11 +220,15 @@
 
         .opcoes {
             max-width: 1100px;
-            margin:auto;
+            margin: auto;
 
             display: grid;
             grid-template-columns: repeat(3, 5fr);
             gap: 30px;
+        }
+
+        .opcoes a{
+            text-decoration: none;
         }
 
         .cartaoOpcao {
@@ -234,13 +252,16 @@
         }
 
         .cartaoOpcao:hover {
-            border-color: #004085; /* Azul Escuro */
+            border-color: #004085;
+            /* Azul Escuro */
             transform: translateY(-5px);
         }
 
         .cartaoOpcao.selecionado {
-            background-color: #e6f2ff; /* Azul bem claro */
-            border-color: #007BFF; /* Azul Médio */
+            background-color: #e6f2ff;
+            /* Azul bem claro */
+            border-color: #007BFF;
+            /* Azul Médio */
         }
 
         .iconeOpcao {
@@ -252,7 +273,8 @@
             align-items: center;
 
             color: white;
-            background-color: #007BFF; /* Azul Médio */
+            background-color: #007BFF;
+            /* Azul Médio */
             border-radius: 10px;
 
             font-size: 21px;
@@ -260,8 +282,10 @@
         }
 
         .cartaoOpcao strong {
-            color: #004085; /* Azul Escuro */
+            color: #004085;
+            /* Azul Escuro */
             font-size: 19px;
+            text-decoration: none;
         }
 
         .cartaoOpcao small {
@@ -284,7 +308,8 @@
 
         .sobre h2 {
             margin-top: 10px;
-            color: #004085; /* Azul Escuro */
+            color: #1b0085;
+            /* Azul Escuro */
             font-size: 32px;
         }
 
@@ -303,11 +328,36 @@
             <a class="logoBlack" href="index.html"><img src="css/images/logo.png" alt=""></a>
         </div>
 
-        <nav class="menu">
-            <a href="index.html"> Início </a>
+        <nav class="menu navbar navbar-expand-lg bg-body-tertiary bg-white ">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link link-dark px-3 fw-semibold">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html#manifestacao" class="nav-link link-dark px-3 fw-semibold">Manifestações</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html#sobre" class="nav-link link-dark px-3 fw-semibold">Sobre</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="login.html" id="login" class="nav-link text-primary fw-semibold px-3">Entre como
+                                administrador</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!--<a href="index.html"> Início </a>
             <a href="index.html#manifestacao"> Manifestações </a>
             <a href="index.html#sobre">Sobre</a>
             <a href="login.html" id="login">Entre como administrador</a>
+        </nav> -->
+            </div>
         </nav>
     </header>
     <main>
@@ -396,19 +446,22 @@
         </section>
 
         <!-- Seção de Acompanhamento de Protocolo (POST /api/v1/manifestacoes/acompanhar) -->
-        <section class="acompanhamentoProtocolo" id="acompanhar" style="padding: 70px 8%; background-color: #f8f9fa; border-top: 1px solid #e9ecef;">
+        <section class="acompanhamentoProtocolo" id="acompanhar"
+            style="padding: 70px 8%; background-color: #f8f9fa; border-top: 1px solid #e9ecef;">
             <div class="tituloSecao">
                 <span><strong>Consulta de andamento</strong></span>
                 <h2>Acompanhe sua manifestação</h2>
                 <p>Informe o número do protocolo e a senha criada no envio para ver o status e respostas do RH.</p>
             </div>
 
-            <div style="max-width: 650px; margin: 0 auto; background: white; padding: 32px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0, 64, 133, 0.08);">
+            <div
+                style="max-width: 650px; margin: 0 auto; background: white; padding: 32px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0, 64, 133, 0.08);">
                 <form id="formAcompanhar" style="display: flex; flex-direction: column; gap: 18px;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div class="grupoCampo">
                             <label for="inputProtocoloConsulta">Número do Protocolo</label>
-                            <input type="text" id="inputProtocoloConsulta" placeholder="Ex.: LOB-2026-XXXX" required style="text-transform: uppercase;">
+                            <input type="text" id="inputProtocoloConsulta" placeholder="Ex.: LOB-2026-XXXX" required
+                                style="text-transform: uppercase;">
                         </div>
 
                         <div class="grupoCampo">
@@ -417,21 +470,28 @@
                         </div>
                     </div>
 
-                    <div id="erroConsulta" style="display: none; padding: 12px; color: #9d2834; background-color: #fff0f1; border-left: 4px solid #c83b49; border-radius: 6px; font-size: 14px;"></div>
+                    <div id="erroConsulta"
+                        style="display: none; padding: 12px; color: #9d2834; background-color: #fff0f1; border-left: 4px solid #c83b49; border-radius: 6px; font-size: 14px;">
+                    </div>
 
-                    <button type="submit" class="btnPrincipal" style="border: none; cursor: pointer; width: 100%; text-align: center;">
+                    <button type="submit" class="btnPrincipal"
+                        style="border: none; cursor: pointer; width: 100%; text-align: center;">
                         <span>Consultar Protocolo</span>
                     </button>
                 </form>
 
                 <!-- Resultado da consulta -->
-                <div id="resultadoConsulta" style="display: none; margin-top: 28px; padding-top: 24px; border-top: 1px solid #e9ecef;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                <div id="resultadoConsulta"
+                    style="display: none; margin-top: 28px; padding-top: 24px; border-top: 1px solid #e9ecef;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
                         <div>
-                            <small style="color: #6c757d; font-weight: bold; text-transform: uppercase;">Protocolo</small>
+                            <small
+                                style="color: #6c757d; font-weight: bold; text-transform: uppercase;">Protocolo</small>
                             <h3 id="resProtocolo" style="color: #004085; font-size: 20px;"></h3>
                         </div>
-                        <span id="resStatus" style="padding: 6px 14px; background-color: #e6f2ff; color: #004085; font-weight: bold; border-radius: 20px; font-size: 14px;"></span>
+                        <span id="resStatus"
+                            style="padding: 6px 14px; background-color: #e6f2ff; color: #004085; font-weight: bold; border-radius: 20px; font-size: 14px;"></span>
                     </div>
 
                     <p style="font-size: 13px; color: #6c757d; margin-bottom: 16px;">
@@ -440,18 +500,27 @@
                     </p>
 
                     <div style="margin-bottom: 18px;">
-                        <small style="display: block; color: #6c757d; font-weight: bold; text-transform: uppercase; margin-bottom: 6px;">Seu Relato</small>
-                        <p id="resDescricao" style="padding: 14px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; color: #343a40; font-size: 14px; white-space: pre-wrap; line-height: 1.5;"></p>
+                        <small
+                            style="display: block; color: #6c757d; font-weight: bold; text-transform: uppercase; margin-bottom: 6px;">Seu
+                            Relato</small>
+                        <p id="resDescricao"
+                            style="padding: 14px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; color: #343a40; font-size: 14px; white-space: pre-wrap; line-height: 1.5;">
+                        </p>
                     </div>
 
                     <div>
-                        <small style="display: block; color: #6c757d; font-weight: bold; text-transform: uppercase; margin-bottom: 8px;">Mensagens e Respostas do RH</small>
-                        <div id="resMensagens" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;"></div>
+                        <small
+                            style="display: block; color: #6c757d; font-weight: bold; text-transform: uppercase; margin-bottom: 8px;">Mensagens
+                            e Respostas do RH</small>
+                        <div id="resMensagens"
+                            style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;"></div>
 
                         <!-- Réplica do colaborador -->
                         <div style="display: flex; gap: 10px; margin-top: 10px;">
-                            <input type="text" id="inputReplicaColaborador" placeholder="Adicionar nova informação ou responder ao RH..." style="flex: 1;">
-                            <button type="button" id="btnEnviarReplica" style="padding: 10px 18px; background-color: #0056b3; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                            <input type="text" id="inputReplicaColaborador"
+                                placeholder="Adicionar nova informação ou responder ao RH..." style="flex: 1;">
+                            <button type="button" id="btnEnviarReplica"
+                                style="padding: 10px 18px; background-color: #0056b3; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
                                 Enviar
                             </button>
                         </div>
@@ -492,6 +561,10 @@
     </footer>
 
     <script src="javaScript/script.js"></script>
+    <!-- Scripts do Bootstrap-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
 
 </body>
 

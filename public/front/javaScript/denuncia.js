@@ -98,7 +98,7 @@ async function enviarFormulario() {
         }
 
         // Esconde o formulário e exibe o protocolo oficial gerado pela API (ex: LOB-2026-XXXX)
-        document.getElementById('formDenuncia').style.display = 'none';
+        document.getElementById('formulario').style.display = 'none';
         const msgSucesso = document.getElementById('msgSucesso');
         msgSucesso.classList.remove('escondido');
         msgSucesso.style.display = 'block';
